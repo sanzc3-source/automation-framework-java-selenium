@@ -1,0 +1,41 @@
+# Local copy of the Toolshop practice app (github.com/testsmith-io/practice-software-testing).
+# Ports are bound to 127.0.0.1 so only this computer can reach it. The database publishes no port.
+# Database passwords come from shop/.env, which start.sh creates and Git ignores.
+name: toolshop
+
+services:
+  laravel-api:
+    image: testsmith/practice-software-testing-sprint5-api
+    environment:
+      DB_HOST: mariadb
+      DB_PORT: "3306"
+      DB_DATABASE: toolshop
+      DB_USERNAME: user
+      DB_PASSWORD: ${DB_PASSWORD:?Run shop/start.sh first}
+    depends_on:
+      - mariadb
+
+  web:
+    image: nginx@sha256:83cc137be6094da4a311e2882a048eb15d463ff06250f4c05dd611d27468bdce
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "127.0.0.1:8091:80"
+    depends_on:
+      - laravel-api
+
+  angular-ui:
+    image: testsmith/practice-software-testing-sprint5-ui
+    command: ng serve --host 0.0.0.0 --port 4200
+    environment:
+      NG_CLI_ANALYTICS: "false"
+    ports:
+      - "127.0.0.1:4200:4200"
+
+  mariadb:
+    image: yobasystems/alpine-mariadb:10.6.11
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Run shop/start.sh first}
+      MYSQL_USER: user
+      MYSQL_PASSWORD: ${DB_PASSWORD:?Run shop/start.sh first}
+      MYSQL_DATABASE: toolshop

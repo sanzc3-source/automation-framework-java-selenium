@@ -136,11 +136,11 @@ PY
                   }
 
                   # 1) API regression once
-                  run_once "api" "@api and @regression" "selenium/standalone-chrome:latest" "chromeheadless" "API"
+                  run_once "api" "@api and @regression" "selenium/standalone-chrome:4.49.0" "chromeheadless" "API"
 
                   # 2) UI regression chrome + firefox
-                  run_once "ui-chrome" "@ui and @regression" "selenium/standalone-chrome:latest" "chromeheadless" "UI Chrome"
-                  run_once "ui-firefox" "@ui and @regression" "selenium/standalone-firefox:latest" "firefoxheadless" "UI Firefox"
+                  run_once "ui-chrome" "@ui and @regression" "selenium/standalone-chrome:4.49.0" "chromeheadless" "UI Chrome"
+                  run_once "ui-firefox" "@ui and @regression" "selenium/standalone-firefox:4.49.0" "firefoxheadless" "UI Firefox"
                 '''
             }
         }
@@ -209,18 +209,18 @@ PY
 
                   # If API-only expression (no @ui)
                   if echo "$TAG_EXPR" | grep -q '@api' && ! echo "$TAG_EXPR" | grep -q '@ui'; then
-                    run_once "manual-api" "$TAG_EXPR" "selenium/standalone-chrome:latest" "chromeheadless" "API"
+                    run_once "manual-api" "$TAG_EXPR" "selenium/standalone-chrome:4.49.0" "chromeheadless" "API"
                     exit 0
                   fi
 
                   # UI runs
                   if [ "${BROWSERS}" = "both" ]; then
-                    run_once "manual-ui-chrome" "$TAG_EXPR" "selenium/standalone-chrome:latest" "chromeheadless" "UI Chrome"
-                    run_once "manual-ui-firefox" "$TAG_EXPR" "selenium/standalone-firefox:latest" "firefoxheadless" "UI Firefox"
+                    run_once "manual-ui-chrome" "$TAG_EXPR" "selenium/standalone-chrome:4.49.0" "chromeheadless" "UI Chrome"
+                    run_once "manual-ui-firefox" "$TAG_EXPR" "selenium/standalone-firefox:4.49.0" "firefoxheadless" "UI Firefox"
                   elif [ "${BROWSERS}" = "firefox" ]; then
-                    run_once "manual-ui-firefox" "$TAG_EXPR" "selenium/standalone-firefox:latest" "firefoxheadless" "UI Firefox"
+                    run_once "manual-ui-firefox" "$TAG_EXPR" "selenium/standalone-firefox:4.49.0" "firefoxheadless" "UI Firefox"
                   else
-                    run_once "manual-ui-chrome" "$TAG_EXPR" "selenium/standalone-chrome:latest" "chromeheadless" "UI Chrome"
+                    run_once "manual-ui-chrome" "$TAG_EXPR" "selenium/standalone-chrome:4.49.0" "chromeheadless" "UI Chrome"
                   fi
                 '''
             }

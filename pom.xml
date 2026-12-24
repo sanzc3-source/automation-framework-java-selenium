@@ -19,7 +19,7 @@
         <maven.compiler.target>${java.version}</maven.compiler.target>
 
         <!-- Versions -->
-        <selenium.version>4.40.0</selenium.version>
+        <selenium.version>4.49.0</selenium.version>
         <cucumber.version>7.33.0</cucumber.version>
         <testng.version>7.12.0</testng.version>
         <restassured.version>5.5.5</restassured.version>

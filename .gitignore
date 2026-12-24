@@ -15,3 +15,7 @@ test-output/
 .idea/
 artifacts/
 .DS_Store
+
+
+# Local shop passwords
+shop/.env

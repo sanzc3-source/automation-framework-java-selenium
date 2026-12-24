@@ -40,7 +40,7 @@ TAGS="@ui" docker compose up --build --abort-on-container-exit
 UI tests on Firefox:
 
 ```bash
-TAGS="@ui" BROWSER=firefoxheadless SELENIUM_IMAGE=selenium/standalone-firefox:latest docker compose up --build --abort-on-container-exit
+TAGS="@ui" BROWSER=firefoxheadless SELENIUM_IMAGE=selenium/standalone-firefox:4.49.0 docker compose up --build --abort-on-container-exit
 ```
 
 Reports are written to `artifacts/cucumber.html` and `artifacts/cucumber.json`.
